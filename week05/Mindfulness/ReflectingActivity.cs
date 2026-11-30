@@ -1,4 +1,4 @@
-public class ReflectionActivity: Activity
+public class ReflectingActivity: Activity
 {
     private List<string> _prompts = [
         "Think of a time you were able to resolve a conflict.",
@@ -15,7 +15,7 @@ public class ReflectionActivity: Activity
     private List<string> _selectedQuestions = [];
     private List<string> _selectedPrompts = [];
 
-    public ReflectionActivity()
+    public ReflectingActivity()
     {
         _name = "Reflection Activity";
         _description = "This activity will help you reflect on the good things in your life by having you list as many things as you can in a certain area.";

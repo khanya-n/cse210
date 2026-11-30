@@ -17,7 +17,7 @@ public class Activity
         _duration = int.Parse(Console.ReadLine());
         Console.Clear();
         Console.Write("Get ready... ");
-        ShowCountDown(4);
+        ShowSpinner(4);
     }
 
     protected void DisplayEndingMessage()
