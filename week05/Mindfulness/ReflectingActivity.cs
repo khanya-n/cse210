@@ -12,12 +12,10 @@ public class ReflectingActivity: Activity
         "How did you feel when you completed this?", "What did you learn about yourself from this experince?",
         "What useful things did this experience teach you?", "Have you done something similar to this before?"
     ];
-    private List<string> _selectedQuestions = [];
-    private List<string> _selectedPrompts = [];
 
     public ReflectingActivity()
     {
-        _name = "Reflection Activity";
+        _name = "Reflecting";
         _description = "This activity will help you reflect on the good things in your life by having you list as many things as you can in a certain area.";
     }
 
@@ -26,8 +24,6 @@ public class ReflectingActivity: Activity
         Random randomSelector = new Random();
         int index = randomSelector.Next(0, _prompts.Count);
         string prompt = _prompts[index];
-        _prompts.Remove(prompt);
-        _selectedPrompts.Add(prompt);
 
         return prompt;
     }
@@ -37,8 +33,6 @@ public class ReflectingActivity: Activity
         Random randomSelector = new Random();
         int index = randomSelector.Next(0, _questions.Count);
         string question = _questions[index];
-        _questions.Remove(question);
-        _selectedQuestions.Add(question);
 
         return question;
     }
@@ -67,7 +61,7 @@ public class ReflectingActivity: Activity
             DisplayPrompt();
             Console.WriteLine("\nWhen you have something in mind, press enter to continue.");
             Console.ReadLine();
-            Console.WriteLine("\nNow ponder on each of the following questions about this experience.");
+            Console.WriteLine("Now ponder on each of the following questions about this experience.");
             Console.Write("\nYou may begin in: ");
             ShowCountDown(5);
             Console.Clear();

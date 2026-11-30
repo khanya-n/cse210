@@ -8,6 +8,7 @@ class Program
 
         while (isRunning)
         {
+            Console.Clear();
             Console.WriteLine("Menu Options:");
             Console.WriteLine("  1. Start breathing activity");
             Console.WriteLine("  2. Start reflecting activity");
@@ -36,7 +37,7 @@ class Program
             }
             else if (choice == 4)
             {
-                Console.WriteLine("Good bye.");
+                Console.WriteLine("\nGoodbye!");
                 isRunning = false;
             }
             else

@@ -26,6 +26,7 @@ public class Activity
         ShowSpinner(2);
         Console.WriteLine($"You have completed {_duration} seconds of the {_name} Activity.\n");
         ShowSpinner(2);
+        Console.Clear();
     }
 
     protected void ShowSpinner(int seconds)
