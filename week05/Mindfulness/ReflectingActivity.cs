@@ -33,6 +33,7 @@ public class ReflectingActivity: Activity
         Random randomSelector = new Random();
         int index = randomSelector.Next(0, _questions.Count);
         string question = _questions[index];
+        _questions.Remove(question);
 
         return question;
     }
@@ -53,20 +54,23 @@ public class ReflectingActivity: Activity
 
     public void Run()
     {
+        bool isRunning = true;
+        DisplayPrompt();
+        Console.WriteLine("\nWhen you have something in mind, press enter to continue.");
+        Console.ReadLine();
+        Console.WriteLine("Now ponder on each of the following questions about this experience.");
+        Console.Write("\nYou may begin in: ");
+        ShowCountDown(5);
+
         DateTime startingTime = DateTime.Now;
         DateTime endingTime = startingTime.AddSeconds(_duration);
 
-        while(endingTime >= DateTime.Now)
+        while(isRunning)
         {
-            DisplayPrompt();
-            Console.WriteLine("\nWhen you have something in mind, press enter to continue.");
-            Console.ReadLine();
-            Console.WriteLine("Now ponder on each of the following questions about this experience.");
-            Console.Write("\nYou may begin in: ");
-            ShowCountDown(5);
             Console.Clear();
 
             DisplayQuestions();
+            isRunning = endingTime >= DateTime.Now;
         }
 
         DisplayEndingMessage();
