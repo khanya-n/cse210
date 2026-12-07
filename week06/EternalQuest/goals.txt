@@ -1,0 +1,4 @@
+410
+ChecklistGoal:Go a music store,Go to every music store near me,50,200,4,3
+EternalGoal:Visit a gym,Work out for at least 30 minutes at a gym,80
+SimpleGoal:Finish my paper,Finish writing the paper that is due this week,100,True
