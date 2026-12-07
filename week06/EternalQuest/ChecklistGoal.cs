@@ -46,13 +46,18 @@ public class ChecklistGoal : Goal
 
         if (IsComplete())
         {
-            box = "✅";
+            box = "[X]";
         } 
         else
         {
-            box = "🟩";
+            box = "[ ]";
         }
         
         return $"{box} {GetName()} ({GetDescription()}) ~~~~~~ Currently completed: {_amountCompleted}/{_target}";
+    }
+
+    public void SetCompletion(int amountCompleted)
+    {
+        _amountCompleted = amountCompleted;
     }
 }

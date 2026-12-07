@@ -23,11 +23,11 @@ public abstract class Goal
 
         if (IsComplete())
         {
-            box = "✅";
+            box = "[X]";
         } 
         else
         {
-            box = "🟩";
+            box = "[ ]";
         }
         
         return $"{box} {_shortName} ({_description})";

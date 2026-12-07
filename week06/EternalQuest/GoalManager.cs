@@ -16,7 +16,7 @@ public class GoalManager
         while (isRunning)
         {
             DisplayPlayerInfo();
-            Console.WriteLine("Menu Options:");
+            Console.WriteLine("\nMenu Options:");
             Console.WriteLine("    1. Create New Goal");
             Console.WriteLine("    2. List Goals");
             Console.WriteLine("    3. Save Goals");
@@ -56,7 +56,7 @@ public class GoalManager
 
     private void DisplayPlayerInfo()
     {
-        Console.WriteLine($"You have {_score} points.\n");
+        Console.WriteLine($"You have {_score} points.");
     }
 
     private void ListGoalNames()
@@ -78,7 +78,8 @@ public class GoalManager
 
         foreach (Goal goal in _goals)
         {
-            Console.WriteLine($"{counter}. {goal.GetDetailsString}");
+            Console.WriteLine($"{counter}. {goal.GetDetailsString()}");
+            counter++;
         }
 
         Console.WriteLine();
@@ -135,12 +136,52 @@ public class GoalManager
 
     private void SaveGoals()
     {
-        
+        Console.WriteLine("What is the name of the file that will store the goals? ");
+        string fileName = Console.ReadLine();
+
+        using (StreamWriter goalsFile = new StreamWriter(fileName))
+        {
+            goalsFile.WriteLine(_score);
+
+            foreach (Goal goal in _goals)
+            {
+                goalsFile.WriteLine(goal.GetStringRepresentation());
+            }
+        }
     }
 
     private void LoadGoals()
     {
-        
+        Console.WriteLine("What is the name of your goals file? ");
+        string fileName = Console.ReadLine();
+        string[] lines = System.IO.File.ReadAllLines(fileName);
+        _score = int.Parse(lines[0]);
+
+        foreach (string line in lines)
+        {
+            string[] parts = line.Split(":");
+
+            if (parts[0] == "SimpleGoal")
+            {
+                string[] goalInfo = parts[1].Split(",");
+                SimpleGoal newGoal = new SimpleGoal(goalInfo[0], goalInfo[1], int.Parse(goalInfo[2]));
+                newGoal.SetCompletion(goalInfo[3]);
+                _goals.Add(newGoal);
+            }
+            else if (parts[0] == "EternalGoal")
+            {
+                string[] goalInfo = parts[1].Split(",");
+                EternalGoal newGoal = new EternalGoal(goalInfo[0], goalInfo[1], int.Parse(goalInfo[2]));
+                _goals.Add(newGoal);
+            }
+            else if (parts[0] == "ChecklistGoal")
+            {
+                string[] goalInfo = parts[1].Split(",");
+                ChecklistGoal newGoal = new ChecklistGoal(goalInfo[0], goalInfo[1], int.Parse(goalInfo[2]), int.Parse(goalInfo[4]), int.Parse(goalInfo[3]));
+                newGoal.SetCompletion(int.Parse(goalInfo[5]));
+                _goals.Add(newGoal);
+            }
+        }
     }
 
 }

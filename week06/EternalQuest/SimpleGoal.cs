@@ -25,4 +25,12 @@ public class SimpleGoal : Goal
     {
         return $"SimpleGoal:{GetName()},{GetDescription()},{GetPoints()},{_isComplete}";
     }
+
+    public void SetCompletion(string completionState)
+    {
+        if (completionState == "True")
+        {
+            _isComplete = true;
+        }
+    }
 }
