@@ -12,7 +12,8 @@ public class SimpleGoal : Goal
     
     public override void RecordEvent()
     {
-        
+        Console.WriteLine($"Congratulations! You have earned {GetPoints()} points!");
+        _isComplete = true;
     }
 
     public override bool IsComplete()
@@ -22,6 +23,6 @@ public class SimpleGoal : Goal
 
     public override string GetStringRepresentation()
     {
-        return "";
+        return $"SimpleGoal:{GetName()},{GetDescription()},{GetPoints()},{_isComplete}";
     }
 }

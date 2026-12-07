@@ -9,7 +9,7 @@ public class EternalGoal : Goal
 
     public override void RecordEvent()
     {
-        
+        Console.WriteLine($"Congratulations! You have earned {GetPoints()} points!");
     }
 
     public override bool IsComplete()
@@ -19,6 +19,6 @@ public class EternalGoal : Goal
 
     public override string GetStringRepresentation()
     {
-        return "";
+        return $"EternalGoal:{GetName()},{GetDescription()},{GetPoints()}";
     }
 }

@@ -19,7 +19,18 @@ public abstract class Goal
 
     public virtual string GetDetailsString()
     {
-        return "";
+        string box;
+
+        if (IsComplete())
+        {
+            box = "✅";
+        } 
+        else
+        {
+            box = "🟩";
+        }
+        
+        return $"{box} {_shortName} ({_description})";
     }
 
     public string GetName()
@@ -32,10 +43,20 @@ public abstract class Goal
         _shortName = name;
     }
 
+    protected string GetDescription()
+    {
+        return _description;
+    }
+
     protected void SetDescription(string description)
     {
         _description = description;
-    } 
+    }
+
+    public int GetPoints()
+    {
+        return _points;
+    }
 
     protected void SetPoints(int points)
     {

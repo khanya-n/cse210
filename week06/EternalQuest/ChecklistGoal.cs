@@ -16,21 +16,43 @@ public class ChecklistGoal : Goal
 
     public override void RecordEvent()
     {
-        
+        _amountCompleted++;
+
+        if (IsComplete())
+        {
+            int normalPoints = GetPoints();
+            SetPoints(normalPoints + _bonus);
+            Console.WriteLine($"Congratulations on reaching the target! You have earned {GetPoints()} points!");
+        }
+        else
+        {
+            Console.WriteLine($"Congratulations! You have earned {GetPoints()} points!");
+        }
     }
 
     public override bool IsComplete()
     {
-        return _amountCompleted > 0;
+        return _amountCompleted == _target;
     }
 
     public override string GetStringRepresentation()
     {
-        return "";
+        return $"ChecklistGoal:{GetName()},{GetDescription()},{GetPoints()},{_bonus},{_target},{_amountCompleted}";
     }
 
     public override string GetDetailsString()
     {
-        return "";
+        string box;
+
+        if (IsComplete())
+        {
+            box = "✅";
+        } 
+        else
+        {
+            box = "🟩";
+        }
+        
+        return $"{box} {GetName()} ({GetDescription()}) ~~~~~~ Currently completed: {_amountCompleted}/{_target}";
     }
 }
