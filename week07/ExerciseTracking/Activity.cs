@@ -19,7 +19,7 @@ public abstract class Activity
 
     public string GetSummary()
     {
-        return $"{_date} {_name} ({_time} min) - Distance: {CalculateDistance()} km, Speed: {CalculateSpeed()} km/h, Pace: {CalculatePace()} min/km";
+        return $"{_date} {_name} ({_time} min) - Distance: {CalculateDistance()} km, Speed: {CalculateSpeed()} km/h, Pace: {CalculatePace().ToString("0.00")} min/km";
     }
 
     protected void SetDate(string date)

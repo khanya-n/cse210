@@ -12,7 +12,7 @@ public class SwimmingActivity: Activity
 
     protected override double CalculateDistance()
     {
-        return _laps * 50 / 1000;
+        return _laps * 50 / 1000.0;
     }
 
     protected override double CalculatePace()
@@ -22,6 +22,6 @@ public class SwimmingActivity: Activity
 
     protected override double CalculateSpeed()
     {
-        return 60 / CalculatePace();
+        return CalculateDistance() / GetMinutes() * 60 ;
     }
 }

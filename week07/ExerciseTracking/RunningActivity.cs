@@ -1,8 +1,8 @@
 public class RunningActivity: Activity
 {
-    private float _distance;
+    private double _distance;
 
-    public RunningActivity(string date, int minutes, float distance): base(date, minutes)
+    public RunningActivity(string date, int minutes, double distance): base(date, minutes)
     {
         SetDate(date);
         SetTimeInMinutes(minutes);
